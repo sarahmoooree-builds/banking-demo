@@ -1,0 +1,56 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="bank-logo">
+        <span class="logo-icon">&#9878;</span>
+        <h1>SecureBank</h1>
+      </div>
+      <p class="login-subtitle">Digital Banking Portal</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="Enter your username"
+          [class.input-error]="loginForm.get('username')?.touched && loginForm.get('username')?.invalid"
+        />
+        <span class="error-text" *ngIf="loginForm.get('username')?.touched && loginForm.get('username')?.invalid">
+          Username is required
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Enter your password"
+          [class.input-error]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
+        />
+        <span class="error-text" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+          Password is required
+        </span>
+      </div>
+
+      <div class="error-banner" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" class="btn-login" [disabled]="loginForm.invalid || isLoading">
+        <span *ngIf="!isLoading">Sign In</span>
+        <span *ngIf="isLoading">Signing in...</span>
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <p class="demo-credentials">
+        <strong>Demo Credentials:</strong> jsmith / password
+      </p>
+    </div>
+  </div>
+</div>

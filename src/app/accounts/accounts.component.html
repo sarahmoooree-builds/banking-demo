@@ -1,0 +1,47 @@
+<div class="accounts-container">
+  <div class="page-header">
+    <h2>Your Accounts</h2>
+    <div class="total-summary">
+      <span class="total-label">Combined Balance</span>
+      <span class="total-value">{{ totalBalance | currency:'USD':'symbol':'1.2-2' }}</span>
+    </div>
+  </div>
+
+  <div class="accounts-grid">
+    <div class="account-card" *ngFor="let account of accounts"
+         [style.border-top-color]="getTypeColor(account.accountType)">
+      <div class="card-header">
+        <span class="account-icon">{{ getTypeIcon(account.accountType) }}</span>
+        <div class="card-header-info">
+          <h3>{{ account.name }}</h3>
+          <span class="account-number">Account {{ account.accountNumber }}</span>
+        </div>
+        <span class="type-badge" [style.background]="getTypeColor(account.accountType)">
+          {{ account.accountType | titlecase }}
+        </span>
+      </div>
+
+      <div class="card-body">
+        <div class="balance-row">
+          <div class="balance-item">
+            <span class="balance-label">Current Balance</span>
+            <span class="balance-value" [class.negative]="account.balance < 0">
+              {{ account.balance | currency:'USD':'symbol':'1.2-2' }}
+            </span>
+          </div>
+          <div class="balance-item">
+            <span class="balance-label">Available Balance</span>
+            <span class="balance-value available">
+              {{ account.availableBalance | currency:'USD':'symbol':'1.2-2' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <a routerLink="/transactions" class="btn-action">View Transactions</a>
+        <a routerLink="/transfer" class="btn-action btn-secondary">Transfer</a>
+      </div>
+    </div>
+  </div>
+</div>

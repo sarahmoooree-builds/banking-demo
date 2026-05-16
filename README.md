@@ -1,27 +1,106 @@
-# BankingDemo
+# SecureBank - Angular 14 Banking Demo
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.2.13.
+A functional retail banking application built with Angular 14, designed to demonstrate key features of a digital banking app. This project serves as a migration demonstration baseline for upgrading to Angular 18.
 
-## Development server
+## Features
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- **Login Page** - Mock authentication with session management
+- **Dashboard** - Financial overview with account balances and recent transactions
+- **Accounts Overview** - Checking, savings, and credit card accounts with masked account numbers
+- **Transaction History** - Filterable transaction list with date range, account, and category filters
+- **Fund Transfers** - Multi-step transfer flow with confirmation and success states
+- **Route Guards** - Protected routes that redirect unauthenticated users to login
+- **Responsive Design** - Mobile and desktop friendly banking UI
 
-## Code scaffolding
+## Tech Stack
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **Angular 14.2** (target for migration demo to Angular 18)
+- **TypeScript 4.7**
+- **Reactive Forms** (typed)
+- **Angular Router** with guards
+- **HttpClientModule** (ready for API integration)
+- **CSS** (no external UI library)
 
-## Build
+## Getting Started
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+### Prerequisites
 
-## Running unit tests
+- Node.js 16.x
+- npm 8.x
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Installation
 
-## Running end-to-end tests
+```bash
+npm install
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### Running the App
 
-## Further help
+```bash
+ng serve
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Navigate to `http://localhost:4200/`.
+
+### Build
+
+```bash
+ng build
+```
+
+Build artifacts are stored in the `dist/` directory.
+
+### Running Tests
+
+```bash
+ng test
+```
+
+## Demo Credentials
+
+| Field    | Value      |
+|----------|------------|
+| Username | `jsmith`   |
+| Password | `password` |
+
+## Project Structure
+
+```
+src/app/
+├── accounts/          # Accounts overview component
+├── dashboard/         # Main dashboard component
+├── data/              # Mock data constants
+├── guards/            # Route guards (AuthGuard)
+├── login/             # Login page component
+├── models/            # TypeScript interfaces
+├── navbar/            # Navigation bar component
+├── services/          # Business logic services
+│   ├── auth.service.ts
+│   ├── account.service.ts
+│   └── transaction.service.ts
+├── transactions/      # Transaction history component
+├── transfer/          # Fund transfer component
+├── app-routing.module.ts
+├── app.component.ts
+└── app.module.ts
+```
+
+## Angular 14 Features Used
+
+- **NgModule-based architecture** (classic Angular pattern)
+- **Typed Reactive Forms** (`FormBuilder`, `FormGroup`, `Validators`)
+- **Route Guards** (`CanActivate` interface)
+- **HttpClientModule** for service layer
+- **RxJS Observables** with `BehaviorSubject` for state management
+- **Angular Pipes** (`currency`, `date`, `titlecase`)
+
+## Migration Notes
+
+This application is built on Angular 14 and is ready for migration to Angular 18. Key areas to address during migration:
+
+1. **Standalone Components** - Convert NgModule declarations to standalone components
+2. **Typed Forms** - Already using typed forms, minimal changes needed
+3. **Router** - Update to functional route guards (`CanActivateFn`)
+4. **Signals** - Opportunity to replace `BehaviorSubject` with Angular Signals
+5. **Control Flow** - Replace `*ngIf` and `*ngFor` with `@if` and `@for` blocks
+6. **HttpClient** - Update to the new `provideHttpClient()` pattern
