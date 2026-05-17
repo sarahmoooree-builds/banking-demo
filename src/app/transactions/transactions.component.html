@@ -1,0 +1,78 @@
+<div class="transactions-container">
+  <div class="page-header">
+    <h2>Transaction History</h2>
+    <span class="tx-count">{{ filteredTransactions.length }} transactions</span>
+  </div>
+
+  <div class="filters-card">
+    <form [formGroup]="filterForm" class="filters-form">
+      <div class="filter-group">
+        <label for="accountId">Account</label>
+        <select id="accountId" formControlName="accountId">
+          <option value="all">All Accounts</option>
+          <option *ngFor="let account of accounts" [value]="account.id">
+            {{ account.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="category">Category</label>
+        <select id="category" formControlName="category">
+          <option value="all">All Categories</option>
+          <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="startDate">From</label>
+        <input id="startDate" type="date" formControlName="startDate" />
+      </div>
+
+      <div class="filter-group">
+        <label for="endDate">To</label>
+        <input id="endDate" type="date" formControlName="endDate" />
+      </div>
+
+      <button type="button" class="btn-clear" (click)="clearFilters()">Clear</button>
+    </form>
+  </div>
+
+  <div class="transactions-table-wrapper">
+    <table class="transactions-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Account</th>
+          <th>Category</th>
+          <th class="text-right">Amount</th>
+          <th class="text-right">Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tx of filteredTransactions">
+          <td class="tx-date">{{ tx.date | date:'MMM d, yyyy' }}</td>
+          <td class="tx-description">{{ tx.description }}</td>
+          <td class="tx-account">{{ getAccountName(tx.accountId) }}</td>
+          <td>
+            <span class="category-badge">{{ tx.category }}</span>
+          </td>
+          <td class="text-right tx-amount"
+              [class.credit]="tx.type === 'credit'"
+              [class.debit]="tx.type === 'debit'">
+            {{ tx.amount > 0 ? '+' : '' }}{{ tx.amount | currency:'USD':'symbol':'1.2-2' }}
+          </td>
+          <td class="text-right tx-balance">
+            {{ tx.balance | currency:'USD':'symbol':'1.2-2' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="empty-state" *ngIf="filteredTransactions.length === 0">
+      <p>No transactions found matching your filters.</p>
+      <button class="btn-clear" (click)="clearFilters()">Clear Filters</button>
+    </div>
+  </div>
+</div>

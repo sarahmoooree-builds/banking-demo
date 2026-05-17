@@ -1,0 +1,116 @@
+<div class="transfer-container">
+  <div class="page-header">
+    <h2>Transfer Funds</h2>
+  </div>
+
+  <!-- Step 1: Transfer Form -->
+  <div class="transfer-card" *ngIf="step === 'form'">
+    <form [formGroup]="transferForm" (ngSubmit)="onReview()" class="transfer-form">
+      <div class="form-group">
+        <label for="fromAccountId">From Account</label>
+        <select id="fromAccountId" formControlName="fromAccountId">
+          <option value="" disabled>Select source account</option>
+          <option *ngFor="let account of accounts" [value]="account.id">
+            {{ account.name }} ({{ account.accountNumber }}) -
+            {{ account.balance | currency:'USD':'symbol':'1.2-2' }}
+          </option>
+        </select>
+        <span class="error-text"
+          *ngIf="transferForm.get('fromAccountId')?.touched && transferForm.get('fromAccountId')?.invalid">
+          Please select a source account
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="toAccountId">To Account</label>
+        <select id="toAccountId" formControlName="toAccountId">
+          <option value="" disabled>Select destination account</option>
+          <option *ngFor="let account of getAvailableToAccounts()" [value]="account.id">
+            {{ account.name }} ({{ account.accountNumber }}) -
+            {{ account.balance | currency:'USD':'symbol':'1.2-2' }}
+          </option>
+        </select>
+        <span class="error-text"
+          *ngIf="transferForm.get('toAccountId')?.touched && transferForm.get('toAccountId')?.invalid">
+          Please select a destination account
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Amount</label>
+        <div class="amount-input-wrapper">
+          <span class="currency-prefix">$</span>
+          <input id="amount" type="number" formControlName="amount"
+                 placeholder="0.00" min="0.01" step="0.01" />
+        </div>
+        <span class="error-text"
+          *ngIf="transferForm.get('amount')?.touched && transferForm.get('amount')?.invalid">
+          Please enter a valid amount
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="memo">Memo (Optional)</label>
+        <input id="memo" type="text" formControlName="memo" placeholder="Add a note" />
+      </div>
+
+      <button type="submit" class="btn-primary">Review Transfer</button>
+    </form>
+  </div>
+
+  <!-- Step 2: Confirmation -->
+  <div class="transfer-card" *ngIf="step === 'confirm' && transferDetails">
+    <div class="confirm-header">
+      <h3>Confirm Transfer</h3>
+      <p>Please review the details below before confirming.</p>
+    </div>
+
+    <div class="confirm-details">
+      <div class="detail-row">
+        <span class="detail-label">From</span>
+        <span class="detail-value">{{ transferDetails.fromAccount.name }}</span>
+      </div>
+      <div class="transfer-arrow">&#8595;</div>
+      <div class="detail-row">
+        <span class="detail-label">To</span>
+        <span class="detail-value">{{ transferDetails.toAccount.name }}</span>
+      </div>
+      <div class="detail-row amount-row">
+        <span class="detail-label">Amount</span>
+        <span class="detail-value amount-value">
+          {{ transferDetails.amount | currency:'USD':'symbol':'1.2-2' }}
+        </span>
+      </div>
+      <div class="detail-row" *ngIf="transferForm.get('memo')?.value">
+        <span class="detail-label">Memo</span>
+        <span class="detail-value">{{ transferForm.get('memo')?.value }}</span>
+      </div>
+    </div>
+
+    <div class="confirm-actions">
+      <button class="btn-secondary" (click)="onBack()">Back</button>
+      <button class="btn-primary" (click)="onConfirm()">Confirm Transfer</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Success -->
+  <div class="transfer-card success-card" *ngIf="step === 'success'">
+    <div class="success-icon">&#10003;</div>
+    <h3>Transfer Successful!</h3>
+    <p>Your transfer has been completed successfully.</p>
+
+    <div class="success-details" *ngIf="transferDetails">
+      <p class="success-amount">
+        {{ transferDetails.amount | currency:'USD':'symbol':'1.2-2' }}
+      </p>
+      <p class="success-accounts">
+        {{ transferDetails.fromAccount.name }} &rarr; {{ transferDetails.toAccount.name }}
+      </p>
+    </div>
+
+    <div class="success-actions">
+      <button class="btn-primary" (click)="onNewTransfer()">New Transfer</button>
+      <a routerLink="/dashboard" class="btn-secondary">Back to Dashboard</a>
+    </div>
+  </div>
+</div>
