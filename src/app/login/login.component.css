@@ -3,16 +3,16 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0a1628 0%, #1a3a5c 50%, #0d2137 100%);
+  background: var(--gradient-login-bg);
 }
 
 .login-card {
-  background: #ffffff;
+  background: var(--color-bg-card);
   border-radius: 12px;
   padding: 48px 40px;
   width: 100%;
   max-width: 420px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-login);
 }
 
 .login-header {
@@ -30,19 +30,19 @@
 
 .logo-icon {
   font-size: 32px;
-  color: #1a56db;
+  color: var(--color-primary);
 }
 
 .bank-logo h1 {
   font-size: 28px;
-  color: #1a3a5c;
+  color: var(--color-text-heading);
   margin: 0;
   font-weight: 700;
   letter-spacing: -0.5px;
 }
 
 .login-subtitle {
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-size: 14px;
   margin: 0;
 }
@@ -56,40 +56,42 @@
   margin-bottom: 6px;
   font-size: 14px;
   font-weight: 600;
-  color: #374151;
+  color: var(--color-text-body);
 }
 
 .form-group input {
   width: 100%;
   padding: 12px 16px;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--color-border);
   border-radius: 8px;
   font-size: 15px;
   transition: border-color 0.2s, box-shadow 0.2s;
   box-sizing: border-box;
   outline: none;
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
 }
 
 .form-group input:focus {
-  border-color: #1a56db;
-  box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
 }
 
 .form-group input.input-error {
-  border-color: #ef4444;
+  border-color: var(--color-danger-light);
 }
 
 .error-text {
-  color: #ef4444;
+  color: var(--color-danger-light);
   font-size: 12px;
   margin-top: 4px;
   display: block;
 }
 
 .error-banner {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #dc2626;
+  background: var(--color-danger-bg);
+  border: 1px solid var(--color-danger-border);
+  color: var(--color-danger);
   padding: 12px 16px;
   border-radius: 8px;
   margin-bottom: 16px;
@@ -100,7 +102,7 @@
 .btn-login {
   width: 100%;
   padding: 14px;
-  background: linear-gradient(135deg, #1a56db, #1e40af);
+  background: var(--gradient-primary);
   color: white;
   border: none;
   border-radius: 8px;
@@ -127,8 +129,8 @@
 
 .demo-credentials {
   font-size: 13px;
-  color: #6b7280;
-  background: #f3f4f6;
+  color: var(--color-text-muted);
+  background: var(--color-bg-badge);
   padding: 10px 16px;
   border-radius: 6px;
   margin: 0;

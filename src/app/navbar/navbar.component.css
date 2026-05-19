@@ -1,7 +1,7 @@
 .navbar {
-  background: linear-gradient(135deg, #0f2744 0%, #1a3a5c 100%);
+  background: var(--gradient-navbar);
   padding: 0 24px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-navbar);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -20,13 +20,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #ffffff;
+  color: var(--color-navbar-text-active);
   text-decoration: none;
 }
 
 .logo-icon {
   font-size: 24px;
-  color: #60a5fa;
+  color: var(--color-navbar-logo);
 }
 
 .brand-name {
@@ -41,7 +41,7 @@
 }
 
 .navbar-links a {
-  color: #cbd5e1;
+  color: var(--color-navbar-text);
   text-decoration: none;
   padding: 8px 16px;
   border-radius: 6px;
@@ -54,13 +54,13 @@
 }
 
 .navbar-links a:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-navbar-text-active);
+  background: var(--color-navbar-link-hover);
 }
 
 .navbar-links a.active {
-  color: #ffffff;
-  background: rgba(96, 165, 250, 0.2);
+  color: var(--color-navbar-text-active);
+  background: var(--color-navbar-link-active);
 }
 
 .nav-icon {
@@ -70,18 +70,40 @@
 .navbar-user {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .user-greeting {
-  color: #cbd5e1;
+  color: var(--color-navbar-text);
   font-size: 14px;
+}
+
+.btn-theme-toggle {
+  background: transparent;
+  border: 1px solid var(--color-navbar-border);
+  color: var(--color-navbar-text-active);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}
+
+.btn-theme-toggle:hover {
+  background: var(--color-navbar-link-hover);
+  border-color: var(--color-navbar-border-hover);
 }
 
 .btn-logout {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #ffffff;
+  border: 1px solid var(--color-navbar-border);
+  color: var(--color-navbar-text-active);
   padding: 6px 16px;
   border-radius: 6px;
   font-size: 13px;
@@ -90,8 +112,8 @@
 }
 
 .btn-logout:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.5);
+  background: var(--color-navbar-link-hover);
+  border-color: var(--color-navbar-border-hover);
 }
 
 @media (max-width: 768px) {

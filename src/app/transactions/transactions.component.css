@@ -14,20 +14,20 @@
 .page-header h2 {
   margin: 0;
   font-size: 24px;
-  color: #1a3a5c;
+  color: var(--color-text-heading);
 }
 
 .tx-count {
   font-size: 14px;
-  color: #6b7280;
-  background: #f3f4f6;
+  color: var(--color-text-muted);
+  background: var(--color-bg-badge);
   padding: 6px 12px;
   border-radius: 20px;
 }
 
 .filters-card {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 20px 24px;
   margin-bottom: 24px;
@@ -51,7 +51,7 @@
 .filter-group label {
   font-size: 12px;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -59,23 +59,24 @@
 .filter-group select,
 .filter-group input {
   padding: 10px 12px;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--color-border);
   border-radius: 8px;
   font-size: 14px;
   outline: none;
   transition: border-color 0.2s;
-  background: #ffffff;
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
 }
 
 .filter-group select:focus,
 .filter-group input:focus {
-  border-color: #1a56db;
+  border-color: var(--color-primary);
 }
 
 .btn-clear {
   padding: 10px 20px;
-  background: #f3f4f6;
-  color: #374151;
+  background: var(--color-bg-badge);
+  color: var(--color-text-body);
   border: none;
   border-radius: 8px;
   font-size: 14px;
@@ -86,12 +87,12 @@
 }
 
 .btn-clear:hover {
-  background: #e5e7eb;
+  background: var(--color-border);
 }
 
 .transactions-table-wrapper {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -102,28 +103,29 @@
 }
 
 .transactions-table thead {
-  background: #f9fafb;
+  background: var(--color-bg-card-alt);
 }
 
 .transactions-table th {
   padding: 14px 20px;
   font-size: 12px;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   text-align: left;
-  border-bottom: 2px solid #e5e7eb;
+  border-bottom: 2px solid var(--color-border);
 }
 
 .transactions-table td {
   padding: 16px 20px;
   font-size: 14px;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--color-border-light);
+  color: var(--color-text-primary);
 }
 
 .transactions-table tbody tr:hover {
-  background: #f9fafb;
+  background: var(--color-bg-card-alt);
 }
 
 .transactions-table tbody tr:last-child td {
@@ -135,25 +137,25 @@
 }
 
 .tx-date {
-  color: #6b7280;
+  color: var(--color-text-muted);
   white-space: nowrap;
 }
 
 .tx-description {
   font-weight: 500;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .tx-account {
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-size: 13px;
 }
 
 .category-badge {
   font-size: 12px;
   font-weight: 500;
-  color: #4b5563;
-  background: #f3f4f6;
+  color: var(--color-text-body);
+  background: var(--color-bg-badge);
   padding: 4px 10px;
   border-radius: 20px;
   white-space: nowrap;
@@ -166,15 +168,15 @@
 }
 
 .tx-amount.credit {
-  color: #059669;
+  color: var(--color-success);
 }
 
 .tx-amount.debit {
-  color: #dc2626;
+  color: var(--color-danger);
 }
 
 .tx-balance {
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-family: monospace;
   font-size: 13px;
 }
@@ -182,7 +184,7 @@
 .empty-state {
   text-align: center;
   padding: 48px 24px;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .empty-state p {
