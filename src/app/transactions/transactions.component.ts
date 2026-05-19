@@ -25,6 +25,7 @@ export class TransactionsComponent implements OnInit {
 
   ngOnInit(): void {
     this.filterForm = this.fb.group({
+      searchQuery: [''],
       accountId: ['all'],
       category: ['all'],
       startDate: [''],
@@ -46,9 +47,13 @@ export class TransactionsComponent implements OnInit {
   }
 
   applyFilters(): void {
-    const { accountId, category, startDate, endDate } = this.filterForm.value;
+    const { searchQuery, accountId, category, startDate, endDate } = this.filterForm.value;
     let result = [...this.transactions];
 
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      result = result.filter(t => t.description.toLowerCase().includes(query));
+    }
     if (accountId !== 'all') {
       result = result.filter(t => t.accountId === +accountId);
     }
@@ -67,6 +72,7 @@ export class TransactionsComponent implements OnInit {
 
   clearFilters(): void {
     this.filterForm.reset({
+      searchQuery: '',
       accountId: 'all',
       category: 'all',
       startDate: '',

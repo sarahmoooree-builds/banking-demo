@@ -6,6 +6,11 @@
 
   <div class="filters-card">
     <form [formGroup]="filterForm" class="filters-form">
+      <div class="filter-group search-group">
+        <label for="searchQuery">🔍 Search</label>
+        <input id="searchQuery" type="text" formControlName="searchQuery" placeholder="Search by description..." />
+      </div>
+
       <div class="filter-group">
         <label for="accountId">Account</label>
         <select id="accountId" formControlName="accountId">
