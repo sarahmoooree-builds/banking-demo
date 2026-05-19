@@ -16,7 +16,7 @@
 .page-header h2 {
   margin: 0;
   font-size: 24px;
-  color: #1a3a5c;
+  color: var(--color-text-heading);
 }
 
 .total-summary {
@@ -28,13 +28,13 @@
 
 .total-label {
   font-size: 13px;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .total-value {
   font-size: 22px;
   font-weight: 700;
-  color: #1a3a5c;
+  color: var(--color-text-heading);
 }
 
 .accounts-grid {
@@ -44,16 +44,16 @@
 }
 
 .account-card {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-top: 4px solid #1a56db;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
   border-radius: 12px;
   padding: 24px;
   transition: box-shadow 0.2s, transform 0.2s;
 }
 
 .account-card:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card-hover);
   transform: translateY(-2px);
 }
 
@@ -76,12 +76,12 @@
 .card-header-info h3 {
   margin: 0 0 4px;
   font-size: 17px;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .account-number {
   font-size: 13px;
-  color: #9ca3af;
+  color: var(--color-text-subtle);
   font-family: monospace;
 }
 
@@ -113,7 +113,7 @@
 
 .balance-label {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 500;
@@ -122,22 +122,22 @@
 .balance-value {
   font-size: 20px;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-text-dark);
 }
 
 .balance-value.negative {
-  color: #dc2626;
+  color: var(--color-danger);
 }
 
 .balance-value.available {
-  color: #059669;
+  color: var(--color-success);
 }
 
 .card-actions {
   display: flex;
   gap: 12px;
   padding-top: 16px;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid var(--color-border-light);
 }
 
 .btn-action {
@@ -149,21 +149,21 @@
   font-weight: 600;
   text-decoration: none;
   transition: all 0.2s;
-  background: #1a56db;
+  background: var(--color-primary);
   color: white;
 }
 
 .btn-action:hover {
-  background: #1e40af;
+  background: var(--color-primary-dark);
 }
 
 .btn-action.btn-secondary {
-  background: #f3f4f6;
-  color: #374151;
+  background: var(--color-bg-badge);
+  color: var(--color-text-body);
 }
 
 .btn-action.btn-secondary:hover {
-  background: #e5e7eb;
+  background: var(--color-border);
 }
 
 @media (max-width: 768px) {

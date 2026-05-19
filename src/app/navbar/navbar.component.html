@@ -22,6 +22,12 @@
 
     <div class="navbar-user">
       <span class="user-greeting">{{ currentUser.firstName }}</span>
+      <button
+        class="btn-theme-toggle"
+        (click)="toggleTheme()"
+        [attr.aria-label]="isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'"
+        type="button"
+      >{{ isDarkMode ? '&#9788;' : '&#9790;' }}</button>
       <button class="btn-logout" (click)="logout()">Sign Out</button>
     </div>
   </div>
