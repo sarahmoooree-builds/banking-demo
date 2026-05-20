@@ -11,6 +11,7 @@ import { AccountsComponent } from './accounts/accounts.component';
 import { TransactionsComponent } from './transactions/transactions.component';
 import { TransferComponent } from './transfer/transfer.component';
 import { NavbarComponent } from './navbar/navbar.component';
+import { ZelleComponent } from './zelle/zelle.component';
 
 @NgModule({
   declarations: [
@@ -20,7 +21,8 @@ import { NavbarComponent } from './navbar/navbar.component';
     AccountsComponent,
     TransactionsComponent,
     TransferComponent,
-    NavbarComponent
+    NavbarComponent,
+    ZelleComponent
   ],
   imports: [
     BrowserModule,
