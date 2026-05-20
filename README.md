@@ -1,6 +1,6 @@
-# SecureBank - Angular 14 Banking Demo
+# SecureBank - Angular 15 Banking Demo
 
-A functional retail banking application built with Angular 14, designed to demonstrate key features of a digital banking app. This project serves as a migration demonstration baseline for upgrading to Angular 18.
+A functional retail banking application built with Angular 15, designed to demonstrate key features of a digital banking app. This project serves as a migration demonstration baseline for upgrading to Angular 18.
 
 ## Features
 
@@ -14,8 +14,8 @@ A functional retail banking application built with Angular 14, designed to demon
 
 ## Tech Stack
 
-- **Angular 14.2** (target for migration demo to Angular 18)
-- **TypeScript 4.7**
+- **Angular 15.2** (migrated from Angular 14; target for migration demo to Angular 18)
+- **TypeScript 4.9**
 - **Reactive Forms** (typed)
 - **Angular Router** with guards
 - **HttpClientModule** (ready for API integration)
@@ -25,8 +25,8 @@ A functional retail banking application built with Angular 14, designed to demon
 
 ### Prerequisites
 
-- Node.js 16.x
-- npm 8.x
+- Node.js 18.x
+- npm 8.x+
 
 ### Installation
 
@@ -85,7 +85,7 @@ src/app/
 └── app.module.ts
 ```
 
-## Angular 14 Features Used
+## Angular 15 Features Used
 
 - **NgModule-based architecture** (classic Angular pattern)
 - **Typed Reactive Forms** (`FormBuilder`, `FormGroup`, `Validators`)
@@ -96,7 +96,7 @@ src/app/
 
 ## Migration Notes
 
-This application is built on Angular 14 and is ready for migration to Angular 18. Key areas to address during migration:
+This application has been migrated from Angular 14 to Angular 15 and is ready for further migration to Angular 18. Key areas to address during migration:
 
 1. **Standalone Components** - Convert NgModule declarations to standalone components
 2. **Typed Forms** - Already using typed forms, minimal changes needed
