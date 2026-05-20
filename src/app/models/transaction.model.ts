@@ -7,4 +7,5 @@ export interface Transaction {
   category: string;
   type: 'debit' | 'credit';
   balance: number;
+  transferType?: 'internal' | 'zelle';
 }

@@ -1,6 +1,7 @@
 import { User } from '../models/user.model';
 import { Account } from '../models/account.model';
 import { Transaction } from '../models/transaction.model';
+import { ZelleRecipient } from '../models/zelle.model';
 
 export const MOCK_USER: User = {
   id: 1,
@@ -116,5 +117,43 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     id: 15, accountId: 1, date: new Date('2024-01-03'),
     description: 'Uber Ride', amount: -18.50,
     category: 'Transportation', type: 'debit', balance: 10961.73
+  },
+  {
+    id: 16, accountId: 1, date: new Date('2024-01-14'),
+    description: 'Zelle to Sarah Johnson', amount: -150.00,
+    category: 'Zelle', type: 'debit', balance: 12308.32, transferType: 'zelle'
+  },
+  {
+    id: 17, accountId: 1, date: new Date('2024-01-09'),
+    description: 'Zelle from Mike Chen', amount: 75.00,
+    category: 'Zelle', type: 'credit', balance: 9064.03, transferType: 'zelle'
+  }
+];
+
+export const MOCK_ZELLE_RECIPIENTS: ZelleRecipient[] = [
+  {
+    id: 1,
+    name: 'Sarah Johnson',
+    email: 'sarah.johnson@email.com',
+    bankName: 'Chase Bank'
+  },
+  {
+    id: 2,
+    name: 'Mike Chen',
+    phone: '555-0142',
+    bankName: 'Bank of America'
+  },
+  {
+    id: 3,
+    name: 'Emily Davis',
+    email: 'emily.d@email.com',
+    phone: '555-0198',
+    bankName: 'Wells Fargo'
+  },
+  {
+    id: 4,
+    name: 'James Wilson',
+    email: 'jwilson@email.com',
+    bankName: 'Citibank'
   }
 ];
